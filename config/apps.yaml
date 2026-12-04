@@ -1,0 +1,56 @@
+# Basis — app catalogue
+# ---------------------------------------------------------------
+# Each app is collected from Google Play (deep history) and the
+# Apple App Store (latest ~500 reviews per country, Apple's cap).
+#
+#   key:       short id used everywhere (folders, CLI, database)
+#   play_id:   Google Play package name (from the Play Store URL ?id=...)
+#   apple_id:  numeric App Store id (from apps.apple.com/.../id123456)
+#              leave empty to let the resolver search for it
+#   holdout:   true = "final exam" app. The self-improving loop (Phase 6)
+#              never sees these; they are only used to test it at the end.
+#
+# You can also add an app from a link:
+#   python -m basis add "https://www.netflix.com"
+
+defaults:
+  country: in          # store country (in = India)
+  lang: en             # store language for the review feed
+  max_reviews: 60000   # Google Play cap per app (newest first)
+  min_history_days: 120 # keep going past max_reviews until this much history (up to hard cap)
+  hard_cap: 150000
+
+apps:
+  # --- Streaming & music
+  - {key: netflix,     name: Netflix,           category: streaming, play_id: com.netflix.mediaclient}
+  - {key: jiohotstar,  name: JioHotstar,        category: streaming, play_id: in.startv.hotstar}
+  - {key: spotify,     name: Spotify,           category: streaming, play_id: com.spotify.music}
+
+  # --- Food & quick commerce
+  - {key: swiggy,      name: Swiggy,            category: food,      play_id: in.swiggy.android}
+  - {key: zomato,      name: Zomato,            category: food,      play_id: com.application.zomato}
+  - {key: blinkit,     name: Blinkit,           category: food,      play_id: com.grofers.customerapp}
+  - {key: zepto,       name: Zepto,             category: food,      play_id: com.zeptoconsumerapp, holdout: true}
+
+  # --- Payments & finance
+  - {key: phonepe,     name: PhonePe,           category: payments,  play_id: com.phonepe.app}
+  - {key: paytm,       name: Paytm,             category: payments,  play_id: net.one97.paytm}
+  - {key: gpay,        name: Google Pay,        category: payments,  play_id: com.google.android.apps.nbu.paisa.user}
+  - {key: groww,       name: Groww,             category: payments,  play_id: com.nextbillion.groww, holdout: true}
+
+  # --- Shopping
+  - {key: flipkart,    name: Flipkart,          category: shopping,  play_id: com.flipkart.android}
+  - {key: amazon,      name: Amazon Shopping,   category: shopping,  play_id: in.amazon.mShop.android.shopping}
+  - {key: meesho,      name: Meesho,            category: shopping,  play_id: com.meesho.supply}
+
+  # --- Mobility
+  - {key: ola,         name: Ola,               category: mobility,  play_id: com.olacabs.customer}
+  - {key: uber,        name: Uber,              category: mobility,  play_id: com.ubercab}
+  - {key: rapido,      name: Rapido,            category: mobility,  play_id: com.rapido.passenger, holdout: true}
+
+  # --- India's public digital apps
+  - {key: digilocker,  name: DigiLocker,        category: public,    play_id: com.digilocker.android}
+  - {key: irctc,       name: IRCTC Rail Connect, category: public,   play_id: cris.org.in.prs.ima}
+  - {key: aadhaar,     name: Aadhaar (UIDAI),   category: public,    play_id: in.gov.uidai.pehchaan}
+  - {key: bhim,        name: BHIM UPI,          category: public,    play_id: in.org.npci.upiapp}
+  - {key: umang,       name: UMANG,             category: public,    play_id: in.gov.umang.negd.g2c, holdout: true}

@@ -1,0 +1,23 @@
+# docker compose up --build        → API on :8000, app on :3100, data in ./data
+# docker compose --profile postgres up --build   → same, on PostgreSQL instead of SQLite
+services:
+  api:
+    build: .
+    ports: ["8000:8000"]
+    volumes: ["./data:/data"]
+    env_file: [{ path: .env, required: false }]
+    environment:
+      BASIS_CORS_ORIGINS: http://localhost:3100
+  web:
+    build:
+      context: ./web
+      args: { NEXT_PUBLIC_API_URL: "http://localhost:8000" }
+    ports: ["3100:3100"]
+    depends_on: [api]
+  postgres:
+    profiles: ["postgres"]
+    image: postgres:16-alpine
+    environment: { POSTGRES_USER: basis, POSTGRES_PASSWORD: basis, POSTGRES_DB: basis }
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+volumes:
+  pgdata:

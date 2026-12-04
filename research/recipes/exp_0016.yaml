@@ -1,0 +1,50 @@
+# experiment #16 · keep · PUS 56.207
+# forecast.hgb_max_iter: 150 → 100; forecast.model: ensemble → ewma
+
+version: 1
+understand:
+  min_cluster_size_factor: 1.0
+  min_samples_ratio: 0.3333
+  umap_neighbors: 15
+  umap_dims: 10
+  merge_quantile: 0.9
+  rescue_quantile: 0.2
+  max_issue_share: 0.2
+evidence:
+  trend_weeks: 8
+  alert_recent_weeks: 2
+  alert_baseline_weeks: 8
+  alert_min_lift: 1.5
+  alert_fdr: 0.05
+  alert_min_reviews: 8
+  changepoint_penalty: 1.0
+  changepoint_min_weeks: 3
+  version_min_reviews: 40
+  version_min_lift: 1.5
+  impact_window_weeks: 12
+priority:
+  w_reach: 0.4
+  w_severity: 0.3
+  w_momentum: 0.3
+  momentum_z_scale: 2.0
+forecast:
+  model: ewma
+  lookback_weeks: 8
+  ewma_alpha: 0.4
+  glm_damping: 0.5
+  hgb_max_iter: 100
+  hgb_learning_rate: 0.05
+  hgb_max_depth: 3
+  hgb_l2: 3.0
+  shrink_to_naive: 0.3
+  interval_scale: 1.0
+  features:
+  - lag1
+  - mean4
+  - ewma
+  - slope8
+  - volume
+  - age
+  - rating
+  - severity
+  - zero_frac

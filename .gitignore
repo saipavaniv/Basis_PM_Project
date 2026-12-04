@@ -1,0 +1,69 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/
+*.db
+*.db-wal
+*.db-shm
+.DS_Store
+research/*.bak
+research/final.json
+
+# secrets and private data (never commit)
+.env.*
+!.env.example
+**/.env
+**/.env.local
+.secret_key
+data/uploads/
+*.pem
+*.key
+web/.env*
+web/.next/
+web/node_modules/
+mlruns/
+_to_delete/
+.venv*/
+.vscode/
+web/public/demo-keys.txt
+start-basis.local.bat
+basis-history.bundle
+
+
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+!.env.template
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local databases and data
+*.db
+*.sqlite
+*.sqlite3
+data/
+uploads/
+
+# Logs
+*.log
+
+# Local configuration
+.DS_Store
+Thumbs.db
+
+
